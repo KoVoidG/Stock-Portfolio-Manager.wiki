@@ -1,10 +1,10 @@
 # Project 
 
-Global Academy Stock Portfolio Manager
+Kygfolio Manager
 
 ## Project Description:
 
-The Stock Portfolio Manager is a full-stack web application that allows users to log in, view real-time stock prices, buy and sell shares, and manage a personal stock portfolio. 
+The Kygfolio Manager is a full-stack web application that allows users to log in, view real-time stock prices, buy and sell shares, and manage a personal stock portfolio. 
 
 It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript frontend to create a realistic stock trading simulation used for educational purposes at "Global Academy". The backend uses Yahoo Finance API for live stock data and persists portfolio data to a local JSON file for session-to-session continuity.
 
@@ -17,7 +17,7 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 | **Live Stock Prices**            | Real-time prices fetched directly from Yahoo Finance (no API key required) for any valid symbol.                 | `Stock.fetchTodaysPrice()` + HttpURLConnection + Gson |
 | **Stock Information Lookup**     | Dedicated page with dropdown of 8 popular stocks. Shows company name, exchange, current price, price when bought (if owned), and owner username. | `/stock/:symbol` endpoint + vanilla JS + localStorage |
 | **Buy / Add Stocks**             | Enter symbol + quantity → server automatically fetches live price, company name & exchange and adds to portfolio. | `POST /api/stocks` + Yahoo Finance lookup             |
-| **Portfolio Management**         | Full view of holdings: symbol, company, quantity, bought price, live price, total value per stock + grand total. | `GET /api/stocks` + live price refresh                |
+| **Kygfolio Management**         | Full view of holdings: symbol, company, quantity, bought price, live price, total value per stock + grand total. | `GET /api/stocks` + live price refresh                |
 | **Sell Stocks (Partial or Full)**| Modern modal with +/− quantity buttons, live sale summary, and confirm button. Supports selling any amount.     | `POST /api/stocks/:symbol` (update) or `/delete`      |
 | **Portfolio Persistence**        | All changes automatically saved to `portfolio_data.json`. Portfolio loads on server startup – survives restarts. | Gson + File I/O (`PortfolioPersistence.java`)      |
 | **Auto-Refresh**                 | Portfolio page refreshes prices and values every 30 seconds without reloading the page.                         | `setInterval(..., 30000)` in portfolio.html           |
