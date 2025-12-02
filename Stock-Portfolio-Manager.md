@@ -10,8 +10,6 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 
 ## Core Features & Functionality
 
-## Core Features & Functionality
-
 | Feature                        | Description                                                                                   | Technology Used                                                                                   |
 |-------------------------------|------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | **User Authentication**        | Hardcoded user `alice` / `secret`                                                             | Spark Java + `UUID.randomUUID()` + `ConcurrentHashMap<String,String>`                            |
