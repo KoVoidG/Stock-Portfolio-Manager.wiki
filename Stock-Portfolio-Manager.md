@@ -25,7 +25,7 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 | **Auto-Refresh Prices**        | Portfolio values update every 30 seconds without page reload                                  | `setInterval(fetchHoldingsAndRender, 30000)` + live Yahoo Finance calls                           |
 | **Responsive Glassmorphism UI**| Pastel-brown theme with blur, animations, custom dropdowns, fully mobile-friendly            | Pure HTML5 + CSS3 (Flexbox/Grid, backdrop-filter, cubic-bezier transitions, no frameworks)      |
 | **Custom Dropdown Components**| Beautiful, accessible, animated dropdowns without <select>                                    | Vanilla JS + data attributes + CSS `::before` SVG arrows                                          |
-| **CORS Support**               | Allows frontend to run from any origin (great for local dev)                                  | Spark `before()` filter with `Access-Control-Allow-Origin: *`                                    |
+| **CORS Support**               | Allows frontend to run from any origin                                   | Spark `before()` filter with `Access-Control-Allow-Origin: *`                                    |
 | **Logout**                     | Invalidates server-side token and redirects to login                                         | `POST /logout` → removes token from `validTokens` map                                             |
 
 
