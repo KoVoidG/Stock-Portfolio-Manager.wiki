@@ -19,7 +19,8 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 | **Stock Information Lookup**   | Page with custom-styled dropdown of 8 popular stocks (AAPL, MSFT, etc.)                       | Vanilla JS + Custom CSS dropdown + `/stock/:symbol` endpoint                                     |
 | **Buy / Add Stocks**           | Enter symbol + quantity → server auto-fetches price, name & exchange                         | `POST /api/stocks` + `Stock.fetchTodaysPrice()` + `Portfolio.addStock()`                          |
 | **Sell Stocks (Partial/Full)** | Modal with +/− buttons, live profit/loss preview, confirm button                             | Vanilla JS modal + `POST /api/stocks/:symbol` (quantity update)                                   |
-| **Cost Basis Tracking**        | Weighted average cost basis (total invested ÷ total shares)                                   | `Portfolio.costBasis` map + proportional reduction on sell                                       |
+| **Cost Basis Tracking**        | Weighted average cost basis (total invested ÷ total shares)                                   | `Portfolio.costBasis` map + proportional reduction on sell  |
+| **Profit/Loss Tracking**        | Real-time P/L per stock (current value - cost basis) and total portfolio P/L  | Portfolio.calculateProfitLoss() + live price updates + frontend rendering in holdings table  |
 | **Purchase History**           | Timestamped transaction log, filterable by stock                                              | `Portfolio.Purchase` inner class + `/api/stocks/:symbol/history` + dynamic filter buttons        |
 | **Portfolio Persistence**      | All holdings, cost basis, and history saved across server restarts                           | Gson + `portfolio_data.json` in `src/main/resources/data/` + `PortfolioPersistence.java`         |
 | **Auto-Refresh Prices**        | Portfolio values update every 30 seconds without page reload                                  | `setInterval(fetchHoldingsAndRender, 30000)` + live Yahoo Finance calls                           |
@@ -43,12 +44,13 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
    - Instantly see live price, company name, exchange, and **price when you bought it** (or “Not owned” if you don’t hold it yet)  
 
    **Portfolio** → `portfolio.html` (the main feature page)  
-   - See full holdings table with live prices and values (auto-refreshes every 30 seconds)  
+   - See full holdings table with live prices and values (auto-refreshes every 30 seconds)
+   - Total portfolio profit/loss is displayed prominently at the top
    - **Add/Buy** a new stock: enter symbol + quantity → server fetches live price & details and adds it  
    - **Sell** any holding: click the sell button → modal opens → use +/− buttons or type quantity → see live profit/loss preview → confirm  
    - **View Purchase History**: expandable section below the holdings table  
      - Shows every single buy transaction with timestamp, quantity, price, and total cost  
-     - Filter by “All Stocks” or click any symbol to see only that stock’s history  
+     - Filter by “All Stocks” or click any symbol to see only that stock’s history 
      - Timestamps show relative time (“3 minutes ago”, etc.)  
 6. All pages automatically redirect to login if cookies are missing/invalid  
 7. Click **Logout** → token removed from server + cookies remain (but irrelevant)
@@ -62,7 +64,7 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 | `login.html`             | Login form + cookie-setting logic            |
 | `welcome.html`           | Dashboard after login                        |
 | `stock_app.html`         | Stock lookup page (8 popular stocks)         |
-| `portfolio.html`         | Main portfolio management UI                 |
+| `portfolio.html`         | Main portfolio management UI with profit/loss display|
 | `test_profit_loss.html`  | Local profit/loss calculator (educational)   |
 | `Server.java`            | Spark routes, auth, API endpoints            |
 | `Portfolio.java`         | Core business logic + cost basis             |
