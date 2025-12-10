@@ -65,7 +65,6 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 | `welcome.html`           | Dashboard after login                        |
 | `stock_app.html`         | Stock lookup page (8 popular stocks)         |
 | `portfolio.html`         | Main portfolio management UI with profit/loss display and show purchase history|
-| `test_profit_loss.html`  | Local profit/loss calculator (educational)   |
 | `Server.java`            | Spark routes, auth, API endpoints            |
 | `Portfolio.java`         | Core business logic + cost basis             |
 | `PortfolioPersistence.java` | Save/load JSON persistence                |
