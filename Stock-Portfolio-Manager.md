@@ -75,7 +75,7 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 * High school / university Java + Web Development courses
 * FinTech / stock market education projects
 
-# Deployment – Docker + Render.com (One-Click Live Demo)
+## Deployment – Docker + Render.com (One-Click Live Demo)
 
 Our stock portfolio app is now fully containerized and deployed with Docker!  
 Anyone can run it locally in 5 seconds or see the live version online.
