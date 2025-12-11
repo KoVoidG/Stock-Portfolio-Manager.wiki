@@ -78,7 +78,7 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 ## Deployment – Docker + Render.com (One-Click Live Demo)
 
 Our stock portfolio app is now fully containerized and deployed with Docker!  
-Anyone can run it locally in 5 seconds or see the live version online.
+Anyone can run it locally and see the live version online.
 
 ### Live Demo (Always Up-to-Date)
 https://kygfolio.onrender.com/
