@@ -2,6 +2,16 @@
 
 Kygfolio Manager
 
+## Deployment – Docker + Render.com (One-Click Live Demo)
+
+Our stock portfolio app is now fully containerized and deployed with Docker!  
+Anyone can run it locally and see the live version online.
+
+### Live Demo (Always Up-to-Date)
+https://kygfolio.onrender.com/
+
+Login: `alice` / `secret`
+
 ## Project Description:
 
 The Kygfolio Manager is a full-stack web application that allows users to log in, view real-time stock prices, buy and sell shares, keep purchase history and manage a personal stock portfolio. 
@@ -75,15 +85,7 @@ It combines a Java/Spark backend with a modern, responsive HTML/CSS/JavaScript f
 * High school / university Java + Web Development courses
 * FinTech / stock market education projects
 
-## Deployment – Docker + Render.com (One-Click Live Demo)
 
-Our stock portfolio app is now fully containerized and deployed with Docker!  
-Anyone can run it locally and see the live version online.
-
-### Live Demo (Always Up-to-Date)
-https://kygfolio.onrender.com/
-
-Login: `alice` / `secret`
 
 
 
